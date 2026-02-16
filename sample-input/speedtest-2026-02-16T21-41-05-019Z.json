@@ -1,0 +1,15 @@
+{
+  "sessionID": "f62fe51e-65ca-467e-bff9-13305015dd02",
+  "endpoint": "https://custom-t1.speed.cloudflare.com",
+  "success": true,
+  "result": {
+    "download": 605384504.4558051,
+    "upload": 139671783.8105271,
+    "latency": 9.200080047683713,
+    "jitter": 1.9256251746661859,
+    "downLoadedLatency": 7.500264999999999,
+    "downLoadedJitter": 3.050025452316282,
+    "upLoadedLatency": 4.200115809265142,
+    "upLoadedJitter": 2.3250475476837185
+  }
+}
