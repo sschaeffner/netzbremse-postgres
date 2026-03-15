@@ -15,14 +15,15 @@ class SpeedtestResult(SQLModel, table=True):
     timestamp: datetime.datetime = Field(index=True)
     endpoint: str
     success: bool
-    download: float
-    upload: float
-    latency: float
-    jitter: float
-    downloadLatency: float
-    downloadJitter: float
-    uploadLatency: float
-    uploadJitter: float
+    download: float = Field(nullable=True)
+    upload: float = Field(nullable=True)
+    latency: float = Field(nullable=True)
+    jitter: float = Field(nullable=True)
+    downloadLatency: float = Field(nullable=True)
+    downloadJitter: float = Field(nullable=True)
+    uploadLatency: float = Field(nullable=True)
+    uploadJitter: float = Field(nullable=True)
+    errorMessage: str = Field(nullable=True)
 
 
 def make_session():
@@ -80,23 +81,44 @@ def filter_files(files: list[Path], min_timestamp: datetime.datetime | None) -> 
 
 def read_files(files: list[Path]) -> list[SpeedtestResult]:
     def read_file(path: Path) -> SpeedtestResult:
+        print(f"reading {path}...")
         with open(path) as f:
             d = json.load(f)
-            return SpeedtestResult(
-                filename=str(path),
-                sessionId=d["sessionID"],
-                timestamp=filename_to_datetime(path),
-                endpoint=d["endpoint"],
-                success=d["success"],
-                download=d["result"]["download"],
-                upload=d["result"]["upload"],
-                latency=d["result"]["latency"],
-                jitter=d["result"]["jitter"],
-                downloadLatency=d["result"]["downLoadedLatency"],
-                downloadJitter=d["result"]["downLoadedJitter"],
-                uploadLatency=d["result"]["upLoadedLatency"],
-                uploadJitter=d["result"]["upLoadedJitter"]
-            )
+
+            if d["success"]:
+                return SpeedtestResult(
+                    filename=str(path),
+                    sessionId=d["sessionID"],
+                    timestamp=filename_to_datetime(path),
+                    endpoint=d["endpoint"],
+                    success=d["success"],
+                    download=d["result"]["download"],
+                    upload=d["result"]["upload"],
+                    latency=d["result"]["latency"],
+                    jitter=d["result"]["jitter"],
+                    downloadLatency=d["result"]["downLoadedLatency"],
+                    downloadJitter=d["result"]["downLoadedJitter"],
+                    uploadLatency=d["result"]["upLoadedLatency"],
+                    uploadJitter=d["result"]["upLoadedJitter"],
+                    error=None
+                )
+            else:
+                return SpeedtestResult(
+                    filename=str(path),
+                    sessionId=d["sessionID"],
+                    timestamp=filename_to_datetime(path),
+                    endpoint=d["endpoint"],
+                    success=d["success"],
+                    download=None,
+                    upload=None,
+                    latency=None,
+                    jitter=None,
+                    downloadLatency=None,
+                    downloadJitter=None,
+                    uploadLatency=None,
+                    uploadJitter=None,
+                    errorMessage=d["error"]["message"]
+                )
 
     return [read_file(file) for file in files]
 

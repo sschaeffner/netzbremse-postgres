@@ -1,0 +1,8 @@
+{
+  "sessionID": "506c6b0b-98f4-49be-9c8e-cc87a06c0a15",
+  "endpoint": "https://custom-t4.speed.cloudflare.com",
+  "success": false,
+  "error": {
+    "message": "Connection error while measuring upload: Connection failed to https://custom-t4.speed.cloudflare.com/__up?. Gave up after 20 retries."
+  }
+}
